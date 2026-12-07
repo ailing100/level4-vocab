@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>高中英語核心 3001~4000字 | Level 4 單字複習網</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter + Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        paper: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 3D Flashcard Flip Animation */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+
+        @keyframes pulseSpeak {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .speaking-pulse {
+            animation: pulseSpeak 0.6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- In-App Browser Tip Banner (LINE / IG / FB) -->
+    <div id="inAppBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-amber-600 shrink-0"></i>
+            <span>若使用 LINE 或 IG 開啟，建議點擊右上角「<strong>以預設瀏覽器開啟 (Safari / Chrome)</strong>」，以確保發音與進度儲存正常！</span>
+        </div>
+        <button onclick="document.getElementById('inAppBanner').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 p-1 shrink-0" aria-label="關閉提示">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <!-- Brand / Home Link -->
+            <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-black text-lg shadow-sm group-hover:bg-brand-700 transition">
+                    L4
+                </div>
+                <div>
+                    <div class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight flex items-center gap-1.5">
+                        高中英語核心字彙
+                        <span class="hidden sm:inline-block text-[11px] font-bold bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full border border-brand-200">3001~4000字</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium">108新課綱 Level 4 互動複習網</p>
+                </div>
+            </button>
+
+            <!-- Right Controls: Quick Unit Selector & Audio Speed -->
+            <div class="flex items-center gap-2">
+                <!-- Quick Unit Jump Dropdown (Visible inside Study View) -->
+                <div id="headerUnitSwitcher" class="hidden items-center gap-1.5">
+                    <select id="unitSelectDropdown" onchange="openUnit(Number(this.value))" aria-label="切換單元"
+                        class="bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold text-xs sm:text-sm rounded-xl px-3 py-2 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                        <option value="9">Unit 9 (36字)</option>
+                        <option value="10">Unit 10 (31字)</option>
+                        <option value="11">Unit 11 (35字)</option>
+                        <option value="12">Unit 12 (36字)</option>
+                    </select>
+                </div>
+
+                <!-- Speech Speed Toggle -->
+                <button id="speedToggleBtn" onclick="toggleSpeechRate()" title="切換發音語速"
+                    class="bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-bold text-xs px-2.5 py-2 rounded-xl border border-slate-200 flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-gauge-high text-brand-600"></i>
+                    <span id="speedLabel">1.0x</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: HOME DASHBOARD (24 UNITS + SEARCH)                -->
+        <!-- ========================================================= -->
+        <section id="homeView" class="space-y-6">
+            <!-- Hero & Global Search Box -->
+            <div class="bg-gradient-to-br from-brand-600 to-indigo-800 rounded-3xl p-5 sm:p-7 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-xs font-bold px-3 py-1 rounded-full mb-3">
+                        <i class="fa-solid fa-sparkles text-amber-300"></i>
+                        <span>Units 9 – 12 完整示範版已開放</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">選擇單元，開始高效刷單字</h1>
+                    <p class="text-indigo-100 text-xs sm:text-sm mb-5 leading-relaxed">
+                        收錄核心主單字、KK音標、真人語音發音與精選短例句。支援星號標記不熟單字與10題隨堂測驗驗收！
+                    </p>
+
+                    <!-- Cross-Unit Search Input -->
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)"
+                            placeholder="搜尋已開放單字（輸入英文或中文，如 accomplish, 憲法...）"
+                            class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium shadow-md focus:outline-none focus:ring-4 focus:ring-amber-300/50">
+                        <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <i class="fa-solid fa-book-open text-9xl text-white/10 absolute -right-4 -bottom-6 rotate-12 pointer-events-none"></i>
+            </div>
+
+            <!-- Live Search Results Container -->
+            <div id="searchResultsSection" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-extrabold text-slate-700">
+                        <i class="fa-solid fa-magnifying-glass text-brand-600 mr-1.5"></i>
+                        搜尋結果 (<span id="searchCount">0</span>)
+                    </h2>
+                    <button onclick="clearGlobalSearch()" class="text-xs font-bold text-brand-600 hover:underline">清除搜尋</button>
+                </div>
+                <div id="searchResultsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Filter Bar & Overall Progress -->
+            <div id="unitSectionHeader" class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex items-center gap-2 bg-slate-200/70 p-1 rounded-xl">
+                    <button id="filterAvailableBtn" onclick="setHomeFilter('available')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition">
+                        已開放單元 (Units 9–12)
+                    </button>
+                    <button id="filterAllBtn" onclick="setHomeFilter('all')"
+                        class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                        全部單元 (24)
+                    </button>
+                </div>
+
+                <div class="text-xs font-semibold text-slate-500 flex items-center gap-3">
+                    <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>已標記不熟：<strong id="totalStarredCount" class="text-slate-800">0</strong> 字</span>
+                    <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>已熟記：<strong id="totalMasteredCount" class="text-slate-800">0</strong> 字</span>
+                </div>
+            </div>
+
+            <!-- 24-Unit Grid -->
+            <div id="unitsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: UNIT STUDY VIEW (FLASHCARDS + LIST + QUIZ)        -->
+        <!-- ========================================================= -->
+        <section id="studyView" class="hidden space-y-5">
+            <!-- Unit Top Sub-Header & Mode Tabs -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <button onclick="goHome()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition shrink-0" title="返回單元總覽">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 id="studyUnitTitle" class="text-lg sm:text-xl font-black text-slate-900">UNIT 9</h2>
+                            <span id="studyUnitBadge" class="text-xs font-bold bg-brand-50 text-brand-700 px-2.5 py-0.5 rounded-full border border-brand-200">36 核心單字</span>
+                        </div>
+                        <p id="studyUnitProgressText" class="text-xs text-slate-500 font-medium mt-0.5">已熟記 0 / 36 字</p>
+                    </div>
+                </div>
+
+                <!-- Primary Mode Tabs: Flashcard / List / 10-Question Quiz -->
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <button id="tabCardBtn" onclick="switchStudyTab('card')"
+                        class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-layer-group"></i> 單字卡
+                    </button>
+                    <button id="tabListBtn" onclick="switchStudyTab('list')"
+                        class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-list-ul"></i> 總覽表
+                    </button>
+                    <button id="tabQuizBtn" onclick="switchStudyTab('quiz')"
+                        class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-pen-to-square"></i> 隨堂測驗
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- TAB A: FLASHCARD DECK                                 -->
+            <!-- ===================================================== -->
+            <div id="flashcardTab" class="space-y-4">
+                <!-- Study Toolbar (Filter, Shuffle, Mask Mode) -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-xs">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <!-- Filter: All vs Starred -->
+                        <button id="deckFilterAllBtn" onclick="setDeckFilter('all')"
+                            class="px-2.5 py-1.5 rounded-lg font-bold bg-brand-50 text-brand-700 border border-brand-200 transition">
+                            全部 (<span id="deckAllCount">36</span>)
+                        </button>
+                        <button id="deckFilterStarBtn" onclick="setDeckFilter('starred')"
+                            class="px-2.5 py-1.5 rounded-lg font-bold text-slate-600 hover:bg-slate-100 border border-transparent transition flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 不熟星號 (<span id="deckStarCount">0</span>)
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <!-- Mask Mode Selector -->
+                        <select id="maskModeSelect" onchange="setMaskMode(this.value)" aria-label="自測遮罩模式"
+                            class="bg-slate-100 text-slate-700 font-bold rounded-lg px-2.5 py-1.5 border border-slate-200 focus:outline-none cursor-pointer">
+                            <option value="none">正常顯示</option>
+                            <option value="hide-zh">正面僅英文</option>
+                            <option value="hide-en">正面猜英文(看中文)</option>
+                        </select>
+
+                        <!-- Shuffle Button -->
+                        <button onclick="shuffleDeck()" title="隨機洗牌順序"
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1 transition">
+                            <i class="fa-solid fa-shuffle text-brand-600"></i>
+                            <span class="hidden sm:inline">隨機洗牌</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty Starred State -->
+                <div id="emptyStarredBox" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-400 flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-800">目前沒有標記「不熟星號」的單字</h3>
+                    <p class="text-xs text-slate-500 max-w-sm mx-auto">在複習單字卡時點擊右上角的星號 ⭐，就能把需要加強的單字收進這裡集中衝刺！</p>
+                    <button onclick="setDeckFilter('all')" class="mt-2 bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-brand-700 transition">
+                        回到全部單字
+                    </button>
+                </div>
+
+                <!-- Flashcard Stage -->
+                <div id="flashcardStage" class="space-y-4">
+                    <!-- Progress Indicator Bar -->
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+                        <span>第 <strong id="cardIndexDisplay" class="text-brand-600 text-sm">1</strong> / <span id="cardTotalDisplay">36</span> 張</span>
+                        <span class="text-slate-400"><i class="fa-solid fa-hand-pointer mr-1"></i>點擊卡片翻面</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="deckProgressBar" class="h-full bg-brand-600 transition-all duration-300" style="width: 3%"></div>
+                    </div>
+
+                    <!-- 3D Flip Card Container -->
+                    <div class="perspective-1000 w-full max-w-xl mx-auto h-[350px] sm:h-[380px] cursor-pointer" onclick="flipCurrentCard()">
+                        <div id="flipCardInner" class="flip-card-inner">
+                            
+                            <!-- CARD FRONT -->
+                            <div class="flip-card-front bg-white border-2 border-slate-200/90 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                                <!-- Top Row: Word Number, Exam Year Badges, Star & Mastered Toggles -->
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span id="cardWordIndexBadge" class="text-xs font-extrabold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">#1</span>
+                                        <div id="cardExamYears" class="flex items-center gap-1 flex-wrap"></div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                        <button id="cardStarBtn" onclick="toggleCurrentStar()" title="標記為不熟單字"
+                                            class="w-10 h-10 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 flex items-center justify-center text-lg text-slate-400 transition">
+                                            <i class="fa-regular fa-star"></i>
+                                        </button>
+                                        <button id="cardMasterBtn" onclick="toggleCurrentMaster()" title="標記為已熟記"
+                                            class="w-10 h-10 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 flex items-center justify-center text-lg text-slate-400 transition">
+                                            <i class="fa-regular fa-circle-check"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Center Content: English Word (or Chinese Hint in hide-en mode) -->
+                                <div class="my-auto text-center space-y-3 px-2">
+                                    <div id="frontStandardContent">
+                                        <div class="inline-block text-xs sm:text-sm font-extrabold text-brand-600 bg-brand-50 px-3 py-0.5 rounded-full border border-brand-200 mb-2" id="cardPosFront">
+                                            v.
+                                        </div>
+                                        <h3 id="cardWordFront" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight break-words">
+                                            accomplish
+                                        </h3>
+                                        <p id="cardKkFront" class="text-sm sm:text-base text-slate-500 font-medium mt-2 tracking-wide">
+                                            [əˋkɑmplɪʃ]
+                                        </p>
+                                    </div>
+
+                                    <!-- Alternative Front when "hide-en" mode is active -->
+                                    <div id="frontMaskEnContent" class="hidden space-y-2">
+                                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">請回想英文單字</span>
+                                        <div id="cardPosMaskHint" class="text-sm font-bold text-brand-600 mt-2">v.</div>
+                                        <div id="cardZhMaskHint" class="text-2xl sm:text-3xl font-black text-slate-900">完成；達成</div>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Row: Single Word Pronunciation Button -->
+                                <div class="flex items-center justify-center pt-2" onclick="event.stopPropagation()">
+                                    <button id="frontSpeakBtn" onclick="speakCurrentWord()"
+                                        class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold text-sm px-6 py-3 rounded-2xl shadow-md shadow-brand-600/20 flex items-center gap-2.5 transition">
+                                        <i class="fa-solid fa-volume-high text-base"></i>
+                                        <span>單字發音</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- CARD BACK -->
+                            <div class="flip-card-back bg-gradient-to-b from-white to-slate-50 border-2 border-brand-300 shadow-lg p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+                                <!-- Top Mini Header -->
+                                <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span id="cardWordBack" class="text-lg sm:text-xl font-black text-slate-900">accomplish</span>
+                                        <span id="cardPosBack" class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">v.</span>
+                                        <button onclick="event.stopPropagation(); speakCurrentWord()" title="再聽一次發音"
+                                            class="w-8 h-8 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center transition">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-slate-400">點擊翻回正面</span>
+                                </div>
+
+                                <!-- Middle: Chinese Definition + Curated Short Example Sentence -->
+                                <div class="my-auto py-3 space-y-4">
+                                    <div>
+                                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">中文釋義</div>
+                                        <p id="cardZhBack" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                                            完成；達成
+                                        </p>
+                                    </div>
+
+                                    <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm space-y-1.5">
+                                        <div class="text-[11px] font-extrabold text-brand-600 flex items-center gap-1">
+                                            <i class="fa-solid fa-quote-left text-[10px]"></i> 精選短例句
+                                        </div>
+                                        <p id="cardExEn" class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                                            Through relentless effort, he successfully <strong class="text-brand-600 underline decoration-brand-300 underline-offset-4">accomplished</strong> his dream.
+                                        </p>
+                                        <p id="cardExZh" class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                                            憑藉不懈的努力，他成功地實現了自己的夢想。
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom: Quick Status Actions -->
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/80" onclick="event.stopPropagation()">
+                                    <button id="backStarBtn" onclick="toggleCurrentStar()"
+                                        class="flex-1 py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-xs font-bold text-slate-600 flex items-center justify-center gap-1.5 transition">
+                                        <i class="fa-regular fa-star text-amber-400"></i> <span>標記不熟</span>
+                                    </button>
+                                    <button id="backMasterBtn" onclick="toggleCurrentMaster()"
+                                        class="flex-1 py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 text-xs font-bold text-slate-600 flex items-center justify-center gap-1.5 transition">
+                                        <i class="fa-regular fa-circle-check text-emerald-500"></i> <span>已熟記</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons (Prev / Flip / Next) -->
+                    <div class="max-w-xl mx-auto grid grid-cols-3 gap-3 pt-1">
+                        <button onclick="prevCard()"
+                            class="bg-white hover:bg-slate-100 active:scale-95 text-slate-700 font-bold py-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            <span>上一個</span>
+                        </button>
+                        <button onclick="flipCurrentCard()"
+                            class="bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-bold py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-repeat"></i>
+                            <span>翻面</span>
+                        </button>
+                        <button onclick="nextCard()"
+                            class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold py-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 transition">
+                            <span>下一個</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- TAB B: QUICK-GLANCE LIST VIEW                         -->
+            <!-- ===================================================== -->
+            <div id="listTab" class="hidden space-y-3">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-slate-600"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i>考前速覽模式：點擊單字可聽發音，點擊右側可展開例句</span>
+                    <button onclick="toggleAllListExamples()" id="toggleAllExamplesBtn" class="font-bold text-brand-600 hover:underline">
+                        展開全部例句
+                    </button>
+                </div>
+                <div id="wordListContainer" class="space-y-2.5">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- TAB C: 10-QUESTION PRACTICE QUIZ                      -->
+            <!-- ===================================================== -->
+            <div id="quizTab" class="hidden space-y-4">
+                <div class="max-w-2xl mx-auto">
+                    <!-- Quiz Active Card -->
+                    <div id="quizQuestionBox" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+                        <!-- Top Quiz Header -->
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span id="quizModeBadge" class="text-xs font-extrabold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-lg border border-brand-200">
+                                    隨堂小練習 (10題精選)
+                                </span>
+                            </div>
+                            <span class="text-xs font-extrabold text-slate-500">
+                                第 <strong id="quizCurrentNum" class="text-brand-600 text-sm">1</strong> / <span id="quizTotalNum">10</span> 題
+                            </span>
+                        </div>
+
+                        <!-- Question Prompt -->
+                        <div class="space-y-2">
+                            <p id="quizQuestionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                                Question text goes here...
+                            </p>
+                        </div>
+
+                        <!-- 4 Multiple Choice Options -->
+                        <div id="quizOptionsContainer" class="space-y-2.5">
+                            <!-- Option buttons rendered dynamically -->
+                        </div>
+
+                        <!-- Instant Feedback & Explanation Box -->
+                        <div id="quizFeedbackBox" class="hidden rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 border">
+                            <div id="quizFeedbackTitle" class="font-black flex items-center gap-1.5"></div>
+                            <p id="quizFeedbackDesc" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Next Question Button -->
+                        <div class="pt-1 flex justify-end">
+                            <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition flex items-center gap-2">
+                                <span>下一題</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Summary Card -->
+                    <div id="quizResultBox" class="hidden bg-white rounded-3xl border-2 border-brand-200 shadow-lg p-6 sm:p-8 text-center space-y-5">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-trophy text-amber-500"></i>
+                        </div>
+                        <div>
+                            <span id="resultUnitLabel" class="text-xs font-extrabold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">UNIT 9 測驗完成</span>
+                            <h3 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3">
+                                得分：<span id="quizFinalScore" class="text-brand-600">80</span> 分
+                            </h3>
+                            <p id="quizResultSummary" class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+                                答對 8 / 10 題・完成時間：剛剛
+                            </p>
+                        </div>
+
+                        <div id="quizWrongReviewList" class="text-left bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 hidden">
+                            <div class="text-xs font-extrabold text-rose-600">
+                                <i class="fa-solid fa-circle-exclamation mr-1"></i>本次答錯單字（已可一鍵加入星號複習）：
+                            </div>
+                            <div id="quizWrongItems" class="space-y-2 text-xs"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <button id="retryWrongBtn" onclick="retryWrongQuiz()" class="hidden bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i>只重練答錯題目
+                            </button>
+                            <button onclick="restartFullQuiz()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
+                                <i class="fa-solid fa-redo mr-1.5"></i>重新測驗全部 10 題
+                            </button>
+                            <button onclick="switchStudyTab('card')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition">
+                                返回單字卡
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 bg-white py-5 px-4 mt-10">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+            <span>高中英語核心 3001~4000字 Level 4 互動複習網（Units 9–12 示範版）</span>
+            <span>支援手機、平板與電腦瀏覽器・學習進度自動儲存於本機</span>
+        </div>
+    </footer>
+
+    <!-- ============================================================= -->
+    <!-- VOCABULARY & QUIZ DATABASE (UNITS 9, 10, 11, 12)              -->
+    <!-- ============================================================= -->
+    <script>
+        const VOCAB_DATA = {
+            9: {
+                title: "UNIT 9",
+                subtitle: "核心字彙 1~36",
+                words: [
+                    { id: 1, word: "accomplish", pos: "v.", kk: "[əˋkɑmplɪʃ]", years: ["113", "110", "107"], zh: "完成；達成", exEn: "Through relentless effort, he successfully accomplished his dream.", exZh: "憑藉不懈的努力，他成功地實現了自己的夢想。" },
+                    { id: 2, word: "annual", pos: "adj.", kk: "[ˋænjʊəl]", years: ["111", "108", "107"], zh: "年度的；一年一度的", exEn: "The town's annual Labor Day parade is a popular event.", exZh: "這個小鎮每年的勞動節遊行是個受歡迎的活動。" },
+                    { id: 3, word: "assistance", pos: "n.", kk: "[əˋsɪstəns]", years: ["103"], zh: "協助；幫助", exEn: "Lori found her pet dog with the assistance of her kind neighbors.", exZh: "蘿莉在好心鄰居的協助下找到了她的寵物狗。" },
+                    { id: 4, word: "charity", pos: "n.", kk: "[ˋtʃærətɪ]", years: ["106"], zh: "善心、仁心；慈善團體", exEn: "This charity helps build temporary shelters for people who don't have a place to live.", exZh: "這個慈善團體幫無處可住的人蓋臨時的避難所。" },
+                    { id: 5, word: "collapse", pos: "v. / n.", kk: "[kəˋlæps]", years: [], zh: "倒塌、瓦解；崩潰、累倒", exEn: "The earthquake weakened the structure so much that it finally collapsed.", exZh: "地震讓那棟建築物搖搖欲墜，最後終於垮了。" },
+                    { id: 6, word: "combination", pos: "n.", kk: "[͵kɑmbəˋneʃən]", years: ["109"], zh: "結合；組合", exEn: "This music sounds like a combination of jazz and rock.", exZh: "這音樂聽起來像是爵士與搖滾樂的結合。" },
+                    { id: 7, word: "delight", pos: "n. / v.", kk: "[dɪˋlaɪt]", years: [], zh: "愉快；樂事；使高興", exEn: "You could see the delight on the little girl's face when she opened her present.", exZh: "當那個小女孩打開禮物時，你可以看到她臉上的喜悅。" },
+                    { id: 8, word: "detective", pos: "n. / adj.", kk: "[dɪˋtɛktɪv]", years: ["106"], zh: "偵探；探員", exEn: "The detective is doing an investigation on the missing man.", exZh: "探員正在調查那名失蹤的男子。" },
+                    { id: 9, word: "entertain", pos: "v.", kk: "[͵ɛntɚˋten]", years: [], zh: "使娛樂；款待", exEn: "The babysitter sang songs to entertain the children.", exZh: "那位保姆唱歌讓孩子們開心。" },
+                    { id: 10, word: "exception", pos: "n.", kk: "[ɪkˋsɛpʃən]", years: ["107", "106"], zh: "例外；除外", exEn: "All staff must take a health test; there are no exceptions.", exZh: "所有職員皆必須進行健康檢查，無一例外。" },
+                    { id: 11, word: "facial", pos: "adj. / n.", kk: "[ˋfeʃəl]", years: ["109"], zh: "臉部的；臉部護膚", exEn: "Kerry's facial expression told me that she was unhappy.", exZh: "凱莉的表情表示她並不開心。" },
+                    { id: 12, word: "formation", pos: "n.", kk: "[fɔrˋmeʃən]", years: ["110", "107", "105"], zh: "形成；隊形；岩層", exEn: "Those geese are flying in a 'V' formation.", exZh: "那群鵝成 V 字形飛翔。" },
+                    { id: 13, word: "generosity", pos: "n.", kk: "[͵dʒɛnəˋrɑsətɪ]", years: ["105"], zh: "慷慨；寬宏大量", exEn: "I was able to pay for the summer classes due to my uncle's generosity.", exZh: "因為我叔叔的慷慨，我才能夠支付暑期課程的費用。" },
+                    { id: 14, word: "harmony", pos: "n.", kk: "[ˋhɑrmənɪ]", years: ["109"], zh: "和諧；和睦", exEn: "Surprisingly, the dogs in my neighborhood live in harmony with the cats.", exZh: "令人驚訝地，我家附近的狗和貓竟能和平相處。" },
+                    { id: 15, word: "infection", pos: "n.", kk: "[ɪnˋfɛkʃən]", years: ["107", "106"], zh: "感染；影響", exEn: "Tim didn't keep his cut clean, so he got an infection.", exZh: "提姆的傷口沒有保持乾淨，所以感染了。" },
+                    { id: 16, word: "interfere", pos: "v.", kk: "[͵ɪntɚˋfɪr]", years: [], zh: "干涉；妨礙", exEn: "I try not to interfere when my parents are arguing with each other.", exZh: "當我父母起爭執時，我試著不去干涉。" },
+                    { id: 17, word: "keen", pos: "adj.", kk: "[kin]", years: ["113"], zh: "渴望的；熱切的；敏銳的", exEn: "Lauren is keen on soccer and plays every weekend.", exZh: "勞倫熱衷於足球，每個週末都去踢球。" },
+                    { id: 18, word: "landscape", pos: "n. / v.", kk: "[ˋlænd͵skep]", years: ["113", "110"], zh: "風景；風景畫；美化景觀", exEn: "The beauty of the Scottish landscape has been the subject of many paintings.", exZh: "蘇格蘭的自然美景一直是許多畫作的主題。" },
+                    { id: 19, word: "merit", pos: "n. / v.", kk: "[ˋmɛrɪt]", years: ["109"], zh: "優點；價值；值得", exEn: "Joanna's plan has many merits that are worth considering.", exZh: "喬安娜的計畫有許多值得考慮的優點。" },
+                    { id: 20, word: "multiple", pos: "adj.", kk: "[ˋmʌltəp!]", years: ["112", "106"], zh: "多重的；多樣的", exEn: "Allen has multiple hobbies, but stamp collecting is his favorite one.", exZh: "艾倫有很多嗜好，但集郵是他的最愛。" },
+                    { id: 21, word: "observation", pos: "n.", kk: "[͵ɑbzɚˋveʃən]", years: ["113", "106"], zh: "觀察（報告）；觀測", exEn: "Nicky watched the birds and wrote her observations in a notebook.", exZh: "妮琪觀看鳥並將她的觀察寫在筆記本裡。" },
+                    { id: 22, word: "orchestra", pos: "n.", kk: "[ˋɔrkɪstrə]", years: [], zh: "管弦樂團", exEn: "My brother plays the violin in the school orchestra.", exZh: "我哥哥在學校的管弦樂團裡演奏小提琴。" },
+                    { id: 23, word: "overthrow", pos: "v.", kk: "[͵ovɚˋθro]", years: ["113", "107"], zh: "推翻；打倒", exEn: "An army general overthrew the president and declared himself the new ruler.", exZh: "該國的陸軍將領推翻總統並宣稱自己為新的領導者。" },
+                    { id: 24, word: "prosper", pos: "v.", kk: "[ˋprɑspɚ]", years: [], zh: "繁榮；茂盛；成功", exEn: "Increased sales helped the company prosper over the last year.", exZh: "銷量增加幫助該公司去年營收優渥。" },
+                    { id: 25, word: "reform", pos: "n. / v.", kk: "[rɪˋfɔrm]", years: ["106"], zh: "改革；革新", exEn: "The presidential candidate promised to reform the country's economy.", exZh: "那位總統候選人承諾要革新該國的經濟。" },
+                    { id: 26, word: "refugee", pos: "n.", kk: "[͵rɛfjʊˋdʒi]", years: ["111", "109"], zh: "難民；流亡者", exEn: "Refugees from war-torn countries crossed over the border in search of shelter.", exZh: "飽受戰爭蹂躪國家的難民跨越邊境以尋求庇護。" },
+                    { id: 27, word: "research", pos: "n. / v.", kk: "[ˋrisɝtʃ]", years: ["113", "111", "110"], zh: "研究；調查", exEn: "Nick is researching the causes of panic attacks.", exZh: "尼克正在進行恐慌症發作成因的研究。" },
+                    { id: 28, word: "reward", pos: "n. / v.", kk: "[rɪˋwɔrd]", years: ["112", "106", "104"], zh: "獎賞；報酬；獎勵", exEn: "The sign says that the person who finds the lost dog will get a reward.", exZh: "這個告示說找到失蹤狗狗的人會得到獎賞。" },
+                    { id: 29, word: "riddle", pos: "n. / v.", kk: "[ˋrɪd!]", years: [], zh: "謎題；使充斥", exEn: "To get past the monster, the man had to answer three riddles.", exZh: "要通過怪物這一關，那個男人必須回答三個謎題。" },
+                    { id: 30, word: "rusty", pos: "adj.", kk: "[ˋrʌstɪ]", years: [], zh: "生鏽的；生疏的", exEn: "I haven't played soccer in a few years, so I feel pretty rusty.", exZh: "我好幾年沒有踢足球了，所以我覺得相當生疏。" },
+                    { id: 31, word: "species", pos: "n.", kk: "[ˋspiʃiz]", years: ["105"], zh: "物種（單複數同形）", exEn: "This species of frog has red markings on its body, showing that it is poisonous.", exZh: "這種身體上有紅色斑紋的青蛙，表示牠是有毒的。" },
+                    { id: 32, word: "strengthen", pos: "v.", kk: "[ˋstrɛŋθən]", years: ["113", "109"], zh: "加強；變強大", exEn: "Beth swam every day to strengthen her body.", exZh: "貝絲每天游泳以強化身體。" },
+                    { id: 33, word: "summarize", pos: "v.", kk: "[ˋsʌmə͵raɪz]", years: ["109", "103"], zh: "總結；概述", exEn: "The chairman briefly summarized his points at the conclusion of the meeting.", exZh: "主席在董事會會議結束時簡要概述了他的觀點。" },
+                    { id: 34, word: "tremendous", pos: "adj.", kk: "[trɪˋmɛndəs]", years: [], zh: "極大的、極度的；極好的", exEn: "It was a tremendous pleasure for us to visit the museum.", exZh: "參觀這座博物館帶給我們很大的樂趣。" },
+                    { id: 35, word: "tribal", pos: "adj.", kk: "[ˋtraɪb!]", years: ["106", "104"], zh: "部落的", exEn: "The guide was dressed in traditional tribal clothing.", exZh: "導遊穿著傳統部落服飾。" },
+                    { id: 36, word: "tumble", pos: "v. / n.", kk: "[ˋtʌmb!]", years: ["110"], zh: "跌倒、滾下；倒塌；（物價）暴跌", exEn: "Brian tumbled out of his seat when someone bumped into him.", exZh: "布萊恩被人撞到，從座位上跌下來。" }
+                ],
+                quiz: [
+                    {
+                        q: "1. I enjoy going to the theater for live ______, where I can watch talented actors perform on stage.",
+                        options: ["entertainment", "observation", "exception", "infection"],
+                        ans: 0,
+                        word: "entertain",
+                        exp: "句意：我喜歡去劇院看現場「娛樂表演（entertainment）」，欣賞才華洋溢的演員在台上演出。"
+                    },
+                    {
+                        q: "2. The ______ of the countryside is breathtaking, with rolling hills and clean rivers.",
+                        options: ["orchestra", "landscape", "riddle", "charity"],
+                        ans: 1,
+                        word: "landscape",
+                        exp: "句意：鄉村的「風景（landscape）」美得令人屏息，有連綿起伏的山丘和清澈的河流。"
+                    },
+                    {
+                        q: "3. The rainforest is home to a wide range of ______, including colorful birds, unique insects, and rare animals.",
+                        options: ["species", "merits", "refugees", "formations"],
+                        ans: 0,
+                        word: "species",
+                        exp: "句意：熱帶雨林是各種「物種（species）」的家園，包括色彩繽紛的鳥類與稀有動物。"
+                    },
+                    {
+                        q: "4. The old building ______ after the big earthquake, leaving behind a pile of broken bricks and stones.",
+                        options: ["prospered", "collapsed", "strengthened", "summarized"],
+                        ans: 1,
+                        word: "collapse",
+                        exp: "句意：這棟老建築在大地震後「倒塌（collapsed）」了，留下一堆碎磚瓦。"
+                    },
+                    {
+                        q: "5. Julie worked hard to complete her project, and her efforts were ______ with an A+ grade.",
+                        options: ["interfered", "overthrown", "rewarded", "tumbled"],
+                        ans: 2,
+                        word: "reward",
+                        exp: "句意：茱莉努力完成專題，她的努力得到了 A+ 成績的「獎勵（rewarded）」。"
+                    },
+                    {
+                        q: "6. Mrs. Taylor is known for her ______. She often gives money to people who need help.",
+                        options: ["observation", "formation", "combination", "generosity"],
+                        ans: 3,
+                        word: "generosity",
+                        exp: "句意：泰勒太太以「慷慨（generosity）」聞名，她經常捐錢幫助需要協助的人。"
+                    },
+                    {
+                        q: "7. After months of training, the team was able to ______ their goal of becoming the champions.",
+                        options: ["strengthen", "accomplish", "tumble", "interfere"],
+                        ans: 1,
+                        word: "accomplish",
+                        exp: "句意：經過數月訓練，這支隊伍終於「達成（accomplish）」成為冠軍的目標。"
+                    },
+                    {
+                        q: "8. The scholarship was awarded to the student with the highest academic ______.",
+                        options: ["merit", "charity", "infection", "riddle"],
+                        ans: 0,
+                        word: "merit",
+                        exp: "句意：這份獎學金頒發給學業「表現最優秀（merit）」的學生。"
+                    },
+                    {
+                        q: "9. The school holds a(n) ______ sports day where students compete in various events once a year.",
+                        options: ["multiple", "annual", "rusty", "tribal"],
+                        ans: 1,
+                        word: "annual",
+                        exp: "句意：學校每年舉辦「一年一度的（annual）」運動會，讓學生參加各項競賽。"
+                    },
+                    {
+                        q: "10. The sudden war prompted thousands of ______ to flee the country in search of shelter.",
+                        options: ["detectives", "refugees", "orchestras", "exceptions"],
+                        ans: 1,
+                        word: "refugee",
+                        exp: "句意：突如其來的戰爭迫使成千上萬的「難民（refugees）」逃離該國尋求庇護。"
+                    }
+                ]
+            },
+            10: {
+                title: "UNIT 10",
+                subtitle: "核心字彙 1~31",
+                words: [
+                    { id: 1, word: "acquire", pos: "v.", kk: "[əˋkwaɪr]", years: ["112", "107", "106"], zh: "取得、獲得；學到、學會", exEn: "Living in a country makes it easier to acquire the foreign language.", exZh: "居住在一個國家使得學習一門外國語言更加容易。" },
+                    { id: 2, word: "alert", pos: "adj. / v. / n.", kk: "[əˋlɝt]", years: ["112", "110", "109"], zh: "警覺的；使警覺；警報", exEn: "You should be more alert to your children's needs and wishes.", exZh: "你應該更加留意你孩子的需求與願望。" },
+                    { id: 3, word: "alternative", pos: "adj. / n.", kk: "[ɔlˋtɝnətɪv]", years: ["112"], zh: "可替換的、另類的；替代品", exEn: "When the road was closed, we had to find an alternative route.", exZh: "道路關閉時，我們不得不尋找另一條替代路線。" },
+                    { id: 4, word: "assign", pos: "v.", kk: "[əˋsaɪn]", years: ["113", "106"], zh: "指派；分派（工作、任務）", exEn: "Rick's teacher assigned the class four pages of English homework.", exZh: "瑞克的老師指派全班做四頁的英文作業。" },
+                    { id: 5, word: "atom", pos: "n.", kk: "[ˋætəm]", years: [], zh: "原子", exEn: "Scientists discovered a new kind of atom with unique properties.", exZh: "科學家們發現一種有著特殊性質的新原子。" },
+                    { id: 6, word: "behavior", pos: "n.", kk: "[bɪˋhevjɚ]", years: ["113", "111", "108"], zh: "行為；表現", exEn: "The teacher rewards her students for good behavior.", exZh: "老師獎勵學生表現良好。" },
+                    { id: 7, word: "community", pos: "n.", kk: "[kəˋmjunətɪ]", years: ["108", "106", "105"], zh: "社區；群體、社團", exEn: "The people in this community try to take care of each other.", exZh: "這個社區的人都設法彼此互相照顧。" },
+                    { id: 8, word: "consequence", pos: "n.", kk: "[ˋkɑnsə͵kwɛns]", years: ["107", "105", "104"], zh: "（常指不好的）後果；結果", exEn: "Think carefully about the consequences of your actions.", exZh: "仔細思考你的行為會帶來的後果。" },
+                    { id: 9, word: "content", pos: "n. / adj. / v.", kk: "[ˋkɑntɛnt] / [kənˋtɛnt]", years: ["109", "107", "103"], zh: "含量、內容；滿足的", exEn: "The fat content of that product is listed on the label.", exZh: "那項產品的脂肪含量列在標籤上。" },
+                    { id: 10, word: "cooperate", pos: "v.", kk: "[koˋɑpə͵ret]", years: [], zh: "合作；配合", exEn: "We tried to get Molly to plan the party with us, but she wouldn't cooperate.", exZh: "我們試著要茉莉和我們一起規劃派對，但是她不肯合作。" },
+                    { id: 11, word: "creation", pos: "n.", kk: "[krɪˋeʃən]", years: ["113", "110", "107"], zh: "創造；創作品", exEn: "This small wooden boat model is one of the creations the artist recently made.", exZh: "這個小木船的模型是那位藝術家最近的創作品之一。" },
+                    { id: 12, word: "critic", pos: "n.", kk: "[ˋkrɪtɪk]", years: ["113", "103"], zh: "評論家；批評者", exEn: "Critics praised the movie, but the audiences didn't seem to like it.", exZh: "影評人都稱讚那部電影，但是觀眾似乎不喜歡。" },
+                    { id: 13, word: "dense", pos: "adj.", kk: "[dɛns]", years: [], zh: "濃厚的；密集的；密度大的", exEn: "The fog was so dense that Rachel could not see where she was going.", exZh: "濃霧讓瑞秋看不見眼前的去路。" },
+                    { id: 14, word: "deserve", pos: "v.", kk: "[dɪˋzɝv]", years: ["109"], zh: "應受；值得", exEn: "Our team deserved to win after all of our hard work.", exZh: "在付出所有的努力後，我們這一隊值得獲勝。" },
+                    { id: 15, word: "disturb", pos: "v.", kk: "[dɪˋstɝb]", years: ["112", "108", "107"], zh: "打擾；妨礙", exEn: "Please turn down the music so that you don't disturb the neighbors.", exZh: "請把音樂轉小聲才不會打擾到鄰居。" },
+                    { id: 16, word: "elementary", pos: "adj.", kk: "[͵ɛləˋmɛntərɪ]", years: ["104"], zh: "基礎的；基本的；初級的", exEn: "Reading and writing are elementary skills that children have to learn.", exZh: "閱讀和寫作是孩童必須要學習的基本技巧。" },
+                    { id: 17, word: "explanation", pos: "n.", kk: "[͵ɛkspləˋneʃən]", years: ["110", "106"], zh: "解釋；說明", exEn: "The police could not give an explanation about how the thieves broke into the bank.", exZh: "警方無法解釋那些竊賊是如何闖入銀行的。" },
+                    { id: 18, word: "expose", pos: "v.", kk: "[ɪkˋspoz]", years: ["109", "106"], zh: "使暴露於；使接觸到", exEn: "Some factory workers are constantly exposed to harmful gases at work.", exZh: "有些工廠工人工作時，時常暴露在有害的氣體之中。" },
+                    { id: 19, word: "faithful", pos: "adj.", kk: "[ˋfeθfəl]", years: [], zh: "忠誠的；忠實的", exEn: "The priest has many faithful followers who go to hear him speak on Sundays.", exZh: "那位牧師有很多忠誠的信徒，他們每週日都來聽他演講。" },
+                    { id: 20, word: "feast", pos: "n. / v.", kk: "[fist]", years: [], zh: "盛宴；（感官的）享受", exEn: "A feast was held in the castle to celebrate the prince's birth.", exZh: "城堡中舉辦了一場盛宴來慶祝王子的誕生。" },
+                    { id: 21, word: "feedback", pos: "n.", kk: "[ˋfid͵bæk]", years: [], zh: "回饋意見；反饋", exEn: "When shopping online, I only buy things from sellers with positive feedback.", exZh: "網路購物時，我只會從有積極回應的賣家那裡購買物品。" },
+                    { id: 22, word: "germ", pos: "n.", kk: "[dʒɝm]", years: ["109"], zh: "細菌；病菌", exEn: "You should wash your hands before you eat so that you don't get germs onto the food.", exZh: "用餐前應該先洗手，這樣你才不會把細菌帶到食物上。" },
+                    { id: 23, word: "guarantee", pos: "v. / n.", kk: "[͵gærənˋti]", years: ["105", "104", "103"], zh: "保證；擔保（書）", exEn: "The store guarantees the high quality of its products.", exZh: "這間店保證其產品的優良品質。" },
+                    { id: 24, word: "intermediate", pos: "adj. / n.", kk: "[͵ɪntɚˋmidɪət]", years: [], zh: "中級的；中等程度的；中間人", exEn: "Students who complete the intermediate class graduate to the advanced level.", exZh: "完成中級課程的學生可以結業晉級到進階等級。" },
+                    { id: 25, word: "largely", pos: "adv.", kk: "[ˋlɑrdʒlɪ]", years: ["113", "112"], zh: "大多；主要地；大量地", exEn: "Humans are largely responsible for the disappearance of this type of animal.", exZh: "這個種類的動物消失，多半要由人類負責。" },
+                    { id: 26, word: "maturity", pos: "n.", kk: "[məˋtjʊrətɪ]", years: ["105", "103"], zh: "成熟；完善", exEn: "Even though Aiden is only 16, he behaves with the maturity of an adult.", exZh: "儘管艾登只有 16 歲，但他表現得像一個成年人一樣成熟。" },
+                    { id: 27, word: "pessimistic", pos: "adj.", kk: "[͵pɛsəˋmɪstɪk]", years: [], zh: "悲觀的", exEn: "Carlos is pessimistic about his chances of getting a raise.", exZh: "卡洛斯對自己獲得加薪的可能性感到悲觀。" },
+                    { id: 28, word: "popularity", pos: "n.", kk: "[͵pɑpjəˋlærətɪ]", years: ["113", "112", "110"], zh: "普及、受歡迎；人氣", exEn: "The game's popularity died out after a few months.", exZh: "這個遊戲幾個月後就退流行了。" },
+                    { id: 29, word: "privacy", pos: "n.", kk: "[ˋpraɪvəsɪ]", years: ["108"], zh: "隱私（權）；清靜", exEn: "The celebrity couple wants to protect their privacy from reporters.", exZh: "這對名人夫婦想要保護隱私不被記者報導。" },
+                    { id: 30, word: "robber", pos: "n.", kk: "[ˋrɑbɚ]", years: [], zh: "強盜；搶匪", exEn: "The robber was caught when he tried to sell the stolen jewelry.", exZh: "那名搶匪企圖賣掉偷來的珠寶時被逮住了。" },
+                    { id: 31, word: "singular", pos: "n. / adj.", kk: "[ˋsɪŋgjəlɚ]", years: ["110"], zh: "單數（形）；非凡的", exEn: "The singular form of 'children' is 'child' in English.", exZh: "英語中，children 的單數形式是 child。" }
+                ],
+                quiz: [
+                    {
+                        q: "1. The shop offers a ______, promising customers that they will get their money back if they are not satisfied.",
+                        options: ["guarantee", "consequence", "privacy", "explanation"],
+                        ans: 0,
+                        word: "guarantee",
+                        exp: "句意：這家店提供「保證（guarantee）」，承諾顧客如果不滿意可以退款。"
+                    },
+                    {
+                        q: "2. It is important to ______ and work together with team members to achieve a common goal.",
+                        options: ["disturb", "cooperate", "expose", "deserve"],
+                        ans: 1,
+                        word: "cooperate",
+                        exp: "句意：與團隊成員「合作（cooperate）」並共同努力以達成目標是很重要的。"
+                    },
+                    {
+                        q: "3. John was rude to the other guests at the meeting; his ______ was unacceptable.",
+                        options: ["behavior", "maturity", "content", "community"],
+                        ans: 0,
+                        word: "behavior",
+                        exp: "句意：約翰在會議上對其他賓客很無禮，他的「行為（behavior）」令人無法接受。"
+                    },
+                    {
+                        q: "4. After working hard and putting in extra effort, Hannah certainly ______ to be recognized and rewarded.",
+                        options: ["assigns", "acquires", "deserves", "alerts"],
+                        ans: 2,
+                        word: "deserve",
+                        exp: "句意：在付出額外努力之後，漢娜當然「值得（deserves）」獲得肯定與獎勵。"
+                    },
+                    {
+                        q: "5. Spending time outdoors without sunscreen can lead to harmful ______ to the sun's ultraviolet rays.",
+                        options: ["atom", "exposure", "alternative", "consequence"],
+                        ans: 1,
+                        word: "expose",
+                        exp: "句意：不擦防曬就待在戶外，可能導致皮膚有害地「暴露於（exposure）」紫外線下。"
+                    },
+                    {
+                        q: "6. She is always ______ about her chances of success and doubts her abilities.",
+                        options: ["alert", "faithful", "pessimistic", "singular"],
+                        ans: 2,
+                        word: "pessimistic",
+                        exp: "句意：她對自己成功的機會總是抱持「悲觀的（pessimistic）」態度，並懷疑自己的能力。"
+                    },
+                    {
+                        q: "7. With age and experience comes ______, as we learn to handle responsibilities well.",
+                        options: ["privacy", "germ", "feedback", "maturity"],
+                        ans: 3,
+                        word: "maturity",
+                        exp: "句意：隨著年齡與經驗增長，「成熟（maturity）」隨之而來，我們學會妥善處理責任。"
+                    },
+                    {
+                        q: "8. The movie ______ gave a bad review of the new action film, saying it lacked a good plot.",
+                        options: ["critic", "robber", "feast", "intermediate"],
+                        ans: 0,
+                        word: "critic",
+                        exp: "句意：這位影「評人（critic）」對新的動作片給了負評，說它缺乏好劇情。"
+                    },
+                    {
+                        q: "9. It is important to wash your hands regularly to prevent the spread of ______.",
+                        options: ["atoms", "germs", "contents", "creations"],
+                        ans: 1,
+                        word: "germ",
+                        exp: "句意：定期洗手以防止「病菌（germs）」傳播是很重要的。"
+                    },
+                    {
+                        q: "10. The family gathered around the table for a delicious ______, celebrating a special occasion.",
+                        options: ["feast", "privacy", "popularity", "alert"],
+                        ans: 0,
+                        word: "feast",
+                        exp: "句意：全家人圍坐在餐桌旁享用美味的「盛宴（feast）」，慶祝特別的日子。"
+                    }
+                ]
+            },
+            11: {
+                title: "UNIT 11",
+                subtitle: "核心字彙 1~35",
+                words: [
+                    { id: 1, word: "absorb", pos: "v.", kk: "[əbˋzɔrb]", years: ["107"], zh: "吸收；理解；使全神貫注", exEn: "The towel absorbed the water on the floor.", exZh: "毛巾把地板上的水吸乾。" },
+                    { id: 2, word: "adopt", pos: "v.", kk: "[əˋdɑpt]", years: ["111", "109", "105"], zh: "領養、收養；採用", exEn: "Shane adopted a small dog from an animal shelter.", exZh: "尚恩從動物收容所裡領養了一隻小狗。" },
+                    { id: 3, word: "agency", pos: "n.", kk: "[ˋedʒənsɪ]", years: [], zh: "代辦社；代辦機構", exEn: "We hired our maid through a cleaning agency.", exZh: "我們透過一間清潔工仲介公司僱用了我們的女傭。" },
+                    { id: 4, word: "ambiguous", pos: "adj.", kk: "[æmˋbɪgjʊəs]", years: [], zh: "模稜兩可的、含糊不清的", exEn: "The athlete gave a vague and ambiguous answer.", exZh: "這名運動員給了一個模稜兩可的回答。" },
+                    { id: 5, word: "annoy", pos: "v.", kk: "[əˋnɔɪ]", years: [], zh: "惹惱；打攪", exEn: "The loud music inside the restaurant annoyed me.", exZh: "餐廳裡大聲的音樂惹惱了我。" },
+                    { id: 6, word: "athletic", pos: "adj.", kk: "[æθˋlɛtɪk]", years: ["113"], zh: "體育的、擅長運動的；健壯的", exEn: "Due to his athletic build, many people think Johnny plays a lot of sports.", exZh: "由於他健壯的體格，許多人認為強尼從事許多運動。" },
+                    { id: 7, word: "autobiography", pos: "n.", kk: "[͵ɔtəbaɪˋɑgrəfɪ]", years: [], zh: "自傳", exEn: "When famous people retire, they usually write their autobiographies.", exZh: "當名人退休時，他們通常會寫關於自己人生經歷的自傳。" },
+                    { id: 8, word: "cabinet", pos: "n.", kk: "[ˋkæbənɪt]", years: ["105"], zh: "櫥櫃、儲藏櫃；內閣", exEn: "All of our coffee cups are in the cabinet next to the refrigerator.", exZh: "我們所有的咖啡杯都在冰箱旁的櫥櫃裡。" },
+                    { id: 9, word: "calorie", pos: "n.", kk: "[ˋkælərɪ]", years: ["112"], zh: "卡路里（熱量計算單位）", exEn: "When Angela is on a diet, she won't eat foods that have a lot of calories.", exZh: "當安琪拉在節食時，她不吃卡路里含量很高的食物。" },
+                    { id: 10, word: "colleague", pos: "n.", kk: "[ˋkɑlig]", years: [], zh: "同事；同僚", exEn: "Penny goes out to dinner with colleagues from her office.", exZh: "佩妮會和公司同事去外面吃晚餐。" },
+                    { id: 11, word: "commander", pos: "n.", kk: "[kəˋmændɚ]", years: [], zh: "指揮官；長官", exEn: "The soldier went to see the commander to give him a report.", exZh: "那名士兵向指揮官彙報敵軍情勢。" },
+                    { id: 12, word: "concerning", pos: "prep.", kk: "[kənˋsɝnɪŋ]", years: ["112"], zh: "關於；就……而言", exEn: "Concerning your question, I'd like to take some time to think.", exZh: "有關你的問題，我想要思考一下再回答。" },
+                    { id: 13, word: "consume", pos: "v.", kk: "[kənˋsum]", years: ["106"], zh: "吃，喝；消耗、花費", exEn: "We consumed a lot of electricity last month, so our bill is high.", exZh: "我們上個月用了很多電，所以我們的帳單費用很高。" },
+                    { id: 14, word: "contrary", pos: "adj. / n.", kk: "[ˋkɑntrɛrɪ]", years: ["111", "107"], zh: "相反的；相反的事物", exEn: "Contrary to popular belief, jogging is not always good for you.", exZh: "與大眾看法相反的是，慢跑並不一定對你有益。" },
+                    { id: 15, word: "convenience", pos: "n.", kk: "[kənˋvinjəns]", years: ["110", "109", "103"], zh: "方便、便利；便利設施", exEn: "I live in the city because I like the convenience of being close to everything.", exZh: "我住市區，因為我喜歡距離所有東西都很近的便利。" },
+                    { id: 16, word: "dew", pos: "n.", kk: "[dju]", years: [], zh: "露水；露珠", exEn: "The plants were covered in a layer of dew in the morning sunlight.", exZh: "這些植物上覆蓋著一層露水，在晨光下閃耀。" },
+                    { id: 17, word: "drift", pos: "v. / n.", kk: "[drɪft]", years: ["104"], zh: "漂流、飄移；吹積成堆", exEn: "The boat drifted on the ocean for days before it was spotted.", exZh: "那條小船在海上漂流了好幾天才被發現。" },
+                    { id: 18, word: "emerge", pos: "v.", kk: "[ɪˋmɝdʒ]", years: ["113", "112", "111"], zh: "興起；出現、浮現", exEn: "The rabbit emerged from a hole and hopped across the yard.", exZh: "那隻兔子從洞口冒出，然後跳過庭院。" },
+                    { id: 19, word: "evidence", pos: "n. / v.", kk: "[ˋɛvədəns]", years: ["109", "107", "106"], zh: "證據；跡象；證明", exEn: "Police found a crucial piece of evidence at the crime scene.", exZh: "警方在犯罪現場找到一件關鍵的證物。" },
+                    { id: 20, word: "fierce", pos: "adj.", kk: "[fɪrs]", years: [], zh: "兇猛的；激烈的、強烈的", exEn: "The athlete faces fierce competition for the gold medal this year.", exZh: "這名運動選手今年爭奪金牌時面臨激烈的競爭。" },
+                    { id: 21, word: "imitate", pos: "v.", kk: "[ˋɪmə͵tet]", years: ["106"], zh: "仿效；模仿", exEn: "I'll show you the dance moves, and you can try to imitate me.", exZh: "我會向你示範舞步，而你可以試著模仿我。" },
+                    { id: 22, word: "incident", pos: "n.", kk: "[ˋɪnsədənt]", years: ["106", "104"], zh: "（不愉快或特別的）事件、事故", exEn: "Despite a few incidents of violence, the concert went smoothly.", exZh: "儘管有幾起暴力事件，演唱會還是順利進行。" },
+                    { id: 23, word: "maximum", pos: "adj. / n.", kk: "[ˋmæksəməm]", years: ["104"], zh: "最大的；最大限度", exEn: "The maximum weight that this elevator can hold is 500 kilograms.", exZh: "這部電梯可乘載的容量上限是五百公斤。" },
+                    { id: 24, word: "messenger", pos: "n.", kk: "[ˋmɛsndʒɚ]", years: ["111"], zh: "信差；送信人", exEn: "Pigeons have been used as messengers for centuries.", exZh: "鴿子好幾世紀都被當成信差。" },
+                    { id: 25, word: "obtain", pos: "v.", kk: "[əbˋten]", years: ["111"], zh: "取得；獲得", exEn: "My father has been trying to obtain a copy of the rare book.", exZh: "我爸爸一直設法要得到那本稀有的書。" },
+                    { id: 26, word: "occasional", pos: "adj.", kk: "[əˋkeʒən!]", years: ["110", "108"], zh: "偶爾的；臨時的", exEn: "I usually don't eat sweets, but I'll have an occasional slice of cake.", exZh: "我通常不吃甜食，但偶爾會吃片蛋糕。" },
+                    { id: 27, word: "productive", pos: "adj.", kk: "[prəˋdʌktɪv]", years: ["112", "106"], zh: "富有成效的；有生產力的", exEn: "Donna was productive over the weekend, as she cleaned her house.", exZh: "唐娜這週末很有成果，因為她把房子整理乾淨了。" },
+                    { id: 28, word: "relaxation", pos: "n.", kk: "[͵rilæksˋeʃən]", years: ["104"], zh: "放鬆；娛樂、消遣", exEn: "Doing yoga is an effective form of relaxation.", exZh: "做瑜伽是一種有效的放鬆方式。" },
+                    { id: 29, word: "reluctant", pos: "adj.", kk: "[rɪˋlʌktənt]", years: ["112"], zh: "不情願的；勉強的", exEn: "Kelly is reluctant to lend Fred money because she thinks he won't pay back.", exZh: "凱莉很不情願借錢給費德，因為她不認為他會還錢。" },
+                    { id: 30, word: "remedy", pos: "n. / v.", kk: "[ˋrɛmədɪ]", years: ["113", "109", "104"], zh: "治療法；補救方法", exEn: "I tried many different remedies for my cold, but none worked.", exZh: "我試了許多不同的療法來治療我的感冒，但都不見效。" },
+                    { id: 31, word: "route", pos: "n. / v.", kk: "[rut]", years: ["113", "112", "111"], zh: "路線；路程；途徑", exEn: "The bridge is closed, so we'll have to take a different route home.", exZh: "這座橋封閉了，所以我們今晚必須走別條路線回家。" },
+                    { id: 32, word: "scarcely", pos: "adv.", kk: "[ˋskɛrslɪ]", years: ["101"], zh: "幾乎不；勉強地", exEn: "Running into the room, I scarcely made it to class before the bell rang.", exZh: "衝進教室，我幾乎在鈴聲響起之前才勉強趕到上課。" },
+                    { id: 33, word: "seize", pos: "v.", kk: "[siz]", years: ["109"], zh: "沒收；捉住、抓住；奪取", exEn: "Police searched the man's house and seized the weapons.", exZh: "警方搜索那名男子的住處並沒收武器。" },
+                    { id: 34, word: "surroundings", pos: "n.", kk: "[səˋraʊndɪŋz]", years: [], zh: "環境（複數）；周圍的情況", exEn: "The company offers fair pay and pleasant working surroundings.", exZh: "這間公司提供合理的薪資和愉快的工作環境。" },
+                    { id: 35, word: "twig", pos: "n. / v.", kk: "[twɪg]", years: ["105"], zh: "細樹枝；嫩枝；意識到", exEn: "The birds built a nest of twigs and feathers.", exZh: "鳥用細樹枝和羽毛建造鳥巢。" }
+                ],
+                quiz: [
+                    {
+                        q: "1. The detective gathered enough ______ to prove the suspect's guilt and solve the crime.",
+                        options: ["evidence", "remedy", "calorie", "convenience"],
+                        ans: 0,
+                        word: "evidence",
+                        exp: "句意：偵探蒐集了足夠的「證據（evidence）」來證明嫌犯有罪並破案。"
+                    },
+                    {
+                        q: "2. Honey is a natural and helpful ______ for relieving a cough and making a sore throat feel better.",
+                        options: ["incident", "remedy", "cabinet", "messenger"],
+                        ans: 1,
+                        word: "remedy",
+                        exp: "句意：蜂蜜是緩解咳嗽與喉嚨痛的天然「療法（remedy）」。"
+                    },
+                    {
+                        q: "3. The constant buzzing of a mosquito can ______ you while you're trying to sleep.",
+                        options: ["absorb", "annoy", "adopt", "obtain"],
+                        ans: 1,
+                        word: "annoy",
+                        exp: "句意：蚊子持續的嗡嗡聲在你試圖入睡時會「惹惱（annoy）」你。"
+                    },
+                    {
+                        q: "4. Matthew's passion for learning is so great that he can easily ______ new information and concepts.",
+                        options: ["absorb", "drift", "seize", "imitate"],
+                        ans: 0,
+                        word: "absorb",
+                        exp: "句意：馬修對學習充滿熱情，他能輕鬆「吸收（absorb）」新資訊與概念。"
+                    },
+                    {
+                        q: "5. The ______ at the amusement park caused a panic among the visitors, but no one was seriously injured.",
+                        options: ["surroundings", "colleague", "agency", "incident"],
+                        ans: 3,
+                        word: "incident",
+                        exp: "句意：遊樂園發生的這起「意外事件（incident）」引起遊客恐慌，但幸好無人重傷。"
+                    },
+                    {
+                        q: "6. The talented actor can ______ various voices, making his performances truly entertaining.",
+                        options: ["consume", "seize", "obtain", "imitate"],
+                        ans: 3,
+                        word: "imitate",
+                        exp: "句意：這位才華洋溢的演員能「模仿（imitate）」各種聲音，使表演充滿娛樂性。"
+                    },
+                    {
+                        q: "7. The instructions were ______, leaving the students confused about what they were supposed to do.",
+                        options: ["athletic", "productive", "ambiguous", "fierce"],
+                        ans: 2,
+                        word: "ambiguous",
+                        exp: "句意：指令「含糊不清（ambiguous）」，讓學生對該做什麼感到困惑。"
+                    },
+                    {
+                        q: "8. Sarah was ______ to join the hiking trip because she was afraid of heights.",
+                        options: ["maximum", "contrary", "occasional", "reluctant"],
+                        ans: 3,
+                        word: "reluctant",
+                        exp: "句意：莎拉因為有懼高症，所以很「不情願（reluctant）」參加健行。"
+                    },
+                    {
+                        q: "9. I spent several weeks trying to ______ the necessary documents for my passport application.",
+                        options: ["emerge", "obtain", "adopt", "drift"],
+                        ans: 1,
+                        word: "obtain",
+                        exp: "句意：我花了幾週時間才「取得（obtain）」申請護照所需的必要文件。"
+                    },
+                    {
+                        q: "10. The little bird built its nest using small ______ and leaves it found on the ground.",
+                        options: ["calories", "routes", "cabinets", "twigs"],
+                        ans: 3,
+                        word: "twig",
+                        exp: "句意：小鳥用地上找到的小「細樹枝（twigs）」和葉子築巢。"
+                    }
+                ]
+            },
+            12: {
+                title: "UNIT 12",
+                subtitle: "核心字彙 1~36",
+                words: [
+                    { id: 1, word: "approval", pos: "n.", kk: "[əˋpruvl]", years: ["105"], zh: "同意、批准；賞識、認可", exEn: "Cindy asked for her parents' approval before she married Benjamin.", exZh: "辛蒂嫁給班傑明之前先徵求父母的同意。" },
+                    { id: 2, word: "arms", pos: "n.", kk: "[ɑrmz]", years: [], zh: "武器；軍火（複數）", exEn: "The soldiers picked up their arms and continued to march.", exZh: "那些士兵們拿起武器繼續齊步前進。" },
+                    { id: 3, word: "aspirin", pos: "n.", kk: "[ˋæspərɪn]", years: ["113"], zh: "阿斯匹靈（藥片）", exEn: "You should take an aspirin if you have a headache.", exZh: "如果你頭痛，你應該吃一顆阿斯匹靈。" },
+                    { id: 4, word: "attach", pos: "v.", kk: "[əˋtætʃ]", years: ["113", "111", "105"], zh: "附加；把……繫上", exEn: "I attached a report to the e-mail I sent to my boss.", exZh: "我在寄給老闆的電子郵件中附上報告。" },
+                    { id: 5, word: "blessing", pos: "n.", kk: "[ˋblɛsɪŋ]", years: ["113", "110", "109"], zh: "祝福；幸事", exEn: "My parents offered me their blessings when I got married.", exZh: "我結婚時，我的父母為我祝福。" },
+                    { id: 6, word: "chamber", pos: "n.", kk: "[ˋtʃembɚ]", years: [], zh: "（特定用途的）房間；會議廳", exEn: "The leaders gathered in the conference chamber to discuss important issues.", exZh: "領導人們在會議廳聚集，討論重要議題。" },
+                    { id: 7, word: "comedy", pos: "n.", kk: "[ˋkɑmədɪ]", years: [], zh: "喜劇（片）；喜劇表演", exEn: "The show is supposed to be a comedy, but it doesn't make people laugh.", exZh: "這個節目應該是部喜劇，但它沒有讓人發笑。" },
+                    { id: 8, word: "commerce", pos: "n.", kk: "[ˋkɑmɝs]", years: ["112"], zh: "商業；貿易", exEn: "Commerce is an important part of Taiwan's economy.", exZh: "貿易是台灣經濟重要的一環。" },
+                    { id: 9, word: "companion", pos: "n.", kk: "[kəmˋpænjən]", years: [], zh: "陪伴者；夥伴", exEn: "The old woman's only companions were her three cats.", exZh: "老婦人唯一的伴侶就是她的三隻貓。" },
+                    { id: 10, word: "consist", pos: "v.", kk: "[kənˋsɪst]", years: ["109", "108"], zh: "組成、構成；包含", exEn: "This sandwich consists of bread, butter, cheese, and tomato.", exZh: "這個三明治是用麵包、奶油、起司和番茄做成的。" },
+                    { id: 11, word: "convince", pos: "v.", kk: "[kənˋvɪns]", years: ["107", "106", "105"], zh: "說服；使相信", exEn: "Evelyn convinced me to try the stinky tofu, and I loved it.", exZh: "艾芙琳說服我嘗試臭豆腐，結果最後我愛上它了。" },
+                    { id: 12, word: "dignity", pos: "n.", kk: "[ˋdɪgnətɪ]", years: [], zh: "尊嚴；高尚、尊貴", exEn: "Patients suffering from terminal illnesses should be allowed to die with dignity.", exZh: "患有末期疾病的患者應該被允許以有尊嚴的方式離世。" },
+                    { id: 13, word: "disorder", pos: "n. / v.", kk: "[dɪsˋɔrdɚ]", years: ["104"], zh: "（身體機能）失調；混亂", exEn: "Doctors are working hard to treat Kelly's disorder.", exZh: "醫生們正努力治療凱莉的病。" },
+                    { id: 14, word: "ensure", pos: "v.", kk: "[ɪnˋʃʊr]", years: ["113", "108"], zh: "確保；保證", exEn: "Everyone on the ride wore seatbelts to ensure their safety.", exZh: "車上的每個人都繫上安全帶以確保安全。" },
+                    { id: 15, word: "fasten", pos: "v.", kk: "[ˋfæsn]", years: ["113", "105"], zh: "扣住；繫牢", exEn: "The zipper is broken, so I am unable to fasten my jacket.", exZh: "拉鍊壞了，所以我無法拉緊我的夾克。" },
+                    { id: 16, word: "fax", pos: "n. / v.", kk: "[fæks]", years: [], zh: "傳真；發傳真", exEn: "Please look over this fax before I send it.", exZh: "在我將這張傳真寄出去前，請先過目一下。" },
+                    { id: 17, word: "fireplace", pos: "n.", kk: "[ˋfaɪr͵ples]", years: [], zh: "壁爐；火爐", exEn: "When it's cold, the family likes to sit near the fireplace.", exZh: "當天氣變冷時，這家人喜歡坐在壁爐旁。" },
+                    { id: 18, word: "gender", pos: "n.", kk: "[ˋdʒɛndɚ]", years: ["111", "108"], zh: "性別", exEn: "The school promotes gender equality so that both boys and girls can pursue their goals.", exZh: "學校促進性別平等，這樣男孩和女孩都能追求他們的目標。" },
+                    { id: 19, word: "grace", pos: "n. / v.", kk: "[gres]", years: [], zh: "優雅；優美；恩典；美化", exEn: "Erin walks with the grace of a ballet dancer.", exZh: "艾琳走路時帶著一種芭蕾舞者般的優雅。" },
+                    { id: 20, word: "ignorance", pos: "n.", kk: "[ˋɪgnərəns]", years: ["104"], zh: "無知；愚昧", exEn: "John's ignorance of current events is a result of his never reading newspapers.", exZh: "約翰對時事的無知是因為他從不看報紙。" },
+                    { id: 21, word: "immigrant", pos: "n.", kk: "[ˋɪməgrənt]", years: ["107"], zh: "（外來）移民；移居者", exEn: "Fran's grandparents were immigrants from Germany.", exZh: "法蘭的祖父母是來自德國的移民。" },
+                    { id: 22, word: "invest", pos: "v.", kk: "[ɪnˋvɛst]", years: [], zh: "投資；投入（時間、心力）", exEn: "It is risky to invest in businesses that you are not familiar with.", exZh: "投資你不熟悉的事業是一件很危險的事。" },
+                    { id: 23, word: "learned", pos: "adj.", kk: "[ˋlɝnɪd]", years: ["104"], zh: "有學問的；博學的", exEn: "Professor Williams is a learned scholar.", exZh: "威廉斯教授是位學識淵博的學者。" },
+                    { id: 24, word: "mild", pos: "adj.", kk: "[maɪld]", years: ["107"], zh: "溫暖的；溫和的；輕微的", exEn: "We have been enjoying relatively mild weather this winter.", exZh: "今年冬天的天氣相對來說溫和宜人。" },
+                    { id: 25, word: "nutritious", pos: "adj.", kk: "[njuˋtrɪʃəs]", years: [], zh: "富含營養的；營養價值高的", exEn: "Broccoli is a very nutritious vegetable that is full of vitamins.", exZh: "青花菜是一種富含維他命、營養價值很高的蔬菜。" },
+                    { id: 26, word: "poisonous", pos: "adj.", kk: "[ˋpɔɪznəs]", years: [], zh: "有毒的、有害的；有惡意的", exEn: "Don't eat that mushroom because it might be poisonous.", exZh: "別吃那朵蘑菇，因為它可能有毒。" },
+                    { id: 27, word: "recycle", pos: "v.", kk: "[riˋsaɪkl]", years: ["111", "103"], zh: "回收；再利用", exEn: "You should recycle that bottle instead of throwing it away.", exZh: "你應該回收那個瓶子，而不是把它丟掉。" },
+                    { id: 28, word: "renew", pos: "v.", kk: "[rɪˋnju]", years: ["105"], zh: "恢復、使新生；更新、換發", exEn: "You'd better renew your passport before your current one runs out.", exZh: "你最好在護照過期前去申請換發新的。" },
+                    { id: 29, word: "representation", pos: "n.", kk: "[͵rɛprɪzɛnˋteʃən]", years: ["112", "108"], zh: "表現、描繪；代表", exEn: "Phil's painting is a representation of nature.", exZh: "菲爾的畫作體現大自然。" },
+                    { id: 30, word: "secure", pos: "adj. / v.", kk: "[sɪˋkjʊr]", years: ["113", "111"], zh: "安穩的；保護、使安全", exEn: "My uncle has a secure job in the post office.", exZh: "我叔叔在郵局有份安穩的工作。" },
+                    { id: 31, word: "shave", pos: "v. / n.", kk: "[ʃev]", years: [], zh: "刮（鬍子）、剃（頭髮）；削", exEn: "Tom shaved his beard off and looked much younger.", exZh: "湯姆刮掉鬍子，看起來年輕多了。" },
+                    { id: 32, word: "stereo", pos: "n.", kk: "[ˋstɛrɪo]", years: [], zh: "立體音響", exEn: "Rodney turned on the stereo to make the dinner party more lively.", exZh: "羅德尼打開音響來讓晚宴熱鬧一點。" },
+                    { id: 33, word: "stocking(s)", pos: "n.", kk: "[ˋstɑkɪŋ(z)]", years: [], zh: "長襪", exEn: "The kids awoke to find their Christmas stockings filled with treats.", exZh: "孩子們醒來發現聖誕長襪裡裝滿點心。" },
+                    { id: 34, word: "vacancy", pos: "n.", kk: "[ˋvekənsɪ]", years: [], zh: "空房；（工作、職缺）空缺", exEn: "Are there any vacancies available tonight in your hotel?", exZh: "你們旅館今天晚上還有空房嗎？" },
+                    { id: 35, word: "vain", pos: "adj.", kk: "[ven]", years: [], zh: "自負的、愛慕虛榮的；徒然的", exEn: "Ted studied hard for the exam, but all his efforts were in vain.", exZh: "泰德為了測驗很用功唸書，但是他的努力卻徒勞無功。" },
+                    { id: 36, word: "voluntary", pos: "adj.", kk: "[ˋvɑlən͵tɛrɪ]", years: [], zh: "自願的；自動自發的", exEn: "Dana works for the religious organization on a voluntary basis.", exZh: "達娜是沒有領薪自願地替那個宗教組織工作。" }
+                ],
+                quiz: [
+                    {
+                        q: "1. The sandwich ______ of ham, cheese, lettuce, and tomatoes, making it a delicious and filling meal.",
+                        options: ["consists", "convinces", "fastens", "invests"],
+                        ans: 0,
+                        word: "consist",
+                        exp: "句意：這個三明治由火腿、起司、生菜和番茄「組成（consists of）」，是一頓美味又有飽足感的餐點。"
+                    },
+                    {
+                        q: "2. John decided to ______ in the stock market to grow his wealth and ensure financial security.",
+                        options: ["recycle", "invest", "shave", "renew"],
+                        ans: 1,
+                        word: "invest",
+                        exp: "句意：約翰決定「投資（invest）」股市以累積財富並確保財務安全。"
+                    },
+                    {
+                        q: "3. Make sure to ______ your seatbelt before the car starts moving.",
+                        options: ["attach", "ensure", "fasten", "convince"],
+                        ans: 2,
+                        word: "fasten",
+                        exp: "句意：車子開始移動前，務必「繫緊（fasten）」安全帶。"
+                    },
+                    {
+                        q: "4. Let's ______ this plastic bottle instead of throwing it in the trash, to help protect the environment.",
+                        options: ["recycle", "renew", "disorder", "secure"],
+                        ans: 0,
+                        word: "recycle",
+                        exp: "句意：我們把這個塑膠瓶拿去「回收（recycle）」吧，別丟進垃圾桶，以保護環境。"
+                    },
+                    {
+                        q: "5. The family arrived in a new country as ______, hoping for a better life in the future.",
+                        options: ["blessings", "immigrants", "companions", "chambers"],
+                        ans: 1,
+                        word: "immigrant",
+                        exp: "句意：這家人作為「移民（immigrants）」來到新國家，希望未來有更好的生活。"
+                    },
+                    {
+                        q: "6. Please ______ the document to the e-mail before sending it to your teacher.",
+                        options: ["renew", "ensure", "attach", "shave"],
+                        ans: 2,
+                        word: "attach",
+                        exp: "句意：寄電子郵件給老師前，請將文件「附加（attach）」上去。"
+                    },
+                    {
+                        q: "7. Max always brings his dog along as a(n) ______ when he goes for long walks in the park.",
+                        options: ["approval", "companion", "ignorance", "gender"],
+                        ans: 1,
+                        word: "companion",
+                        exp: "句意：麥克斯去公園散步時總是帶著他的狗當作「陪伴者（companion）」。"
+                    },
+                    {
+                        q: "8. Eating a balanced diet with ______ foods is important for maintaining a healthy lifestyle.",
+                        options: ["vain", "mild", "poisonous", "nutritious"],
+                        ans: 3,
+                        word: "nutritious",
+                        exp: "句意：攝取包含「營養豐富（nutritious）」食物的均衡飲食對維持健康生活很重要。"
+                    },
+                    {
+                        q: "9. Without a job, the man still carried himself with ______ and never begged for money.",
+                        options: ["dignity", "commerce", "vacancy", "comedy"],
+                        ans: 0,
+                        word: "dignity",
+                        exp: "句意：即使沒有工作，那位男子依然保持「尊嚴（dignity）」，從不向人乞討。"
+                    },
+                    {
+                        q: "10. Mom stressed the importance of treating everyone with respect, regardless of their ______.",
+                        options: ["fax", "gender", "chamber", "arms"],
+                        ans: 1,
+                        word: "gender",
+                        exp: "句意：媽媽強調尊重每一個人的重要性，無論他們的「性別（gender）」為何。"
+                    }
+                ]
+            }
+        };
+
+        const ACTIVE_UNIT_NUMS = [9, 10, 11, 12];
+
+        // =============================================================
+        // STATE MANAGEMENT (with localStorage persistence)
+        // =============================================================
+        let state = {
+            currentView: 'home',       // 'home' | 'study'
+            homeFilter: 'available',   // 'available' | 'all'
+            currentUnit: 9,
+            studyTab: 'card',          // 'card' | 'list' | 'quiz'
+            deckFilter: 'all',         // 'all' | 'starred'
+            maskMode: 'none',          // 'none' | 'hide-zh' | 'hide-en'
+            speechRate: 1.0,           // 1.0 | 0.75
+            deckWords: [],             // Current working array of word objects
+            currentIndex: 0,
+            isFlipped: false,
+            starred: {},               // { "9-1": true, ... }
+            mastered: {},              // { "9-1": true, ... }
+            // Quiz State
+            quizList: [],
+            quizIndex: 0,
+            quizScore: 0,
+            quizAnswered: false,
+            quizWrongItems: [],
+            isRetryWrongMode: false
+        };
+
+        function loadProgress() {
+            try {
+                const savedStarred = localStorage.getItem('l4_vocab_starred');
+                const savedMastered = localStorage.getItem('l4_vocab_mastered');
+                if (savedStarred) state.starred = JSON.parse(savedStarred);
+                if (savedMastered) state.mastered = JSON.parse(savedMastered);
+            } catch (e) {
+                console.warn('LocalStorage unavailable:', e);
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('l4_vocab_starred', JSON.stringify(state.starred));
+                localStorage.setItem('l4_vocab_mastered', JSON.stringify(state.mastered));
+            } catch (e) {
+                console.warn('Failed to save progress:', e);
+            }
+            updateGlobalStats();
+        }
+
+        // Detect LINE / Instagram / Facebook in-app browsers
+        function checkInAppBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || '';
+            if (/Line|Instagram|FBAN|FBAV/i.test(ua)) {
+                document.getElementById('inAppBanner').classList.remove('hidden');
+            }
+        }
+
+        // =============================================================
+        // SPEECH SYNTHESIS (PRONUNCIATION)
+        // =============================================================
+        function speakWord(text, btnEl = null) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = state.speechRate;
+
+            const voices = window.speechSynthesis.getVoices();
+            const preferredVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Google') || v.name.includes('Natural')))
+                || voices.find(v => v.lang.startsWith('en-US'))
+                || voices.find(v => v.lang.startsWith('en'));
+            if (preferredVoice) utterance.voice = preferredVoice;
+
+            if (btnEl) {
+                btnEl.classList.add('speaking-pulse');
+                utterance.onend = () => btnEl.classList.remove('speaking-pulse');
+                utterance.onerror = () => btnEl.classList.remove('speaking-pulse');
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakCurrentWord() {
+            const wordObj = state.deckWords[state.currentIndex];
+            if (!wordObj) return;
+            const btn = document.getElementById('frontSpeakBtn');
+            speakWord(wordObj.word, btn);
+        }
+
+        function toggleSpeechRate() {
+            state.speechRate = state.speechRate === 1.0 ? 0.75 : 1.0;
+            document.getElementById('speedLabel').textContent = state.speechRate === 1.0 ? '1.0x' : '0.75x 慢速';
+        }
+
+        // =============================================================
+        // HOME VIEW & 24-UNIT DASHBOARD
+        // =============================================================
+        function updateGlobalStats() {
+            const starredCount = Object.values(state.starred).filter(Boolean).length;
+            const masteredCount = Object.values(state.mastered).filter(Boolean).length;
+            document.getElementById('totalStarredCount').textContent = starredCount;
+            document.getElementById('totalMasteredCount').textContent = masteredCount;
+        }
+
+        function setHomeFilter(mode) {
+            state.homeFilter = mode;
+            const availBtn = document.getElementById('filterAvailableBtn');
+            const allBtn = document.getElementById('filterAllBtn');
+
+            if (mode === 'available') {
+                availBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition';
+                allBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+            } else {
+                allBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition';
+                availBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+            }
+            renderUnitsGrid();
+        }
+
+        function renderUnitsGrid() {
+            const grid = document.getElementById('unitsGrid');
+            grid.innerHTML = '';
+
+            for (let u = 1; u <= 24; u++) {
+                const isAvailable = ACTIVE_UNIT_NUMS.includes(u);
+                if (state.homeFilter === 'available' && !isAvailable) continue;
+
+                const card = document.createElement('div');
+                if (isAvailable) {
+                    const unitData = VOCAB_DATA[u];
+                    const total = unitData.words.length;
+                    const masteredInUnit = unitData.words.filter(w => state.mastered[`${u}-${w.id}`]).length;
+                    const starredInUnit = unitData.words.filter(w => state.starred[`${u}-${w.id}`]).length;
+                    const pct = Math.round((masteredInUnit / total) * 100);
+                    const previewWords = unitData.words.slice(0, 3).map(w => w.word).join(', ');
+
+                    card.className = 'bg-white rounded-2xl border-2 border-slate-200/90 hover:border-brand-500 p-5 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group';
+                    card.onclick = () => openUnit(u);
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-black tracking-wider uppercase bg-brand-600 text-white px-3 py-1 rounded-lg">
+                                    UNIT ${u}
+                                </span>
+                                <div class="flex items-center gap-2 text-xs font-bold">
+                                    ${starredInUnit > 0 ? `<span class="text-amber-500"><i class="fa-solid fa-star"></i> ${starredInUnit}</span>` : ''}
+                                    <span class="text-slate-500">${total} 字</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium truncate mt-2">
+                                預覽：<span class="text-slate-700 font-semibold">${previewWords}...</span>
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+                                <span class="text-slate-500">熟記進度</span>
+                                <span class="text-brand-600">${masteredInUnit} / ${total} (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    card.className = 'bg-slate-100/70 rounded-2xl border border-slate-200/80 p-5 flex flex-col justify-between opacity-70';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-500 bg-slate-200/80 px-3 py-1 rounded-lg">
+                                UNIT ${u}
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-400 bg-white px-2.5 py-0.5 rounded-full border border-slate-200">
+                                建置中
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4">即將補齊核心單字與隨堂練習</p>
+                    `;
+                }
+                grid.appendChild(card);
+            }
+        }
+
+        function handleGlobalSearch(query) {
+            const q = query.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const resultsSec = document.getElementById('searchResultsSection');
+            const resultsList = document.getElementById('searchResultsList');
+
+            if (!q) {
+                clearBtn.classList.add('hidden');
+                resultsSec.classList.add('hidden');
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            resultsSec.classList.remove('hidden');
+            resultsList.innerHTML = '';
+
+            let matches = [];
+            ACTIVE_UNIT_NUMS.forEach(u => {
+                VOCAB_DATA[u].words.forEach(w => {
+                    if (w.word.toLowerCase().includes(q) || w.zh.includes(q)) {
+                        matches.push({ unit: u, ...w });
+                    }
+                });
+            });
+
+            document.getElementById('searchCount').textContent = matches.length;
+
+            if (matches.length === 0) {
+                resultsList.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">在目前已開放的 Units 9–12 中找不到「${query}」相關單字。</div>`;
+                return;
+            }
+
+            matches.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'bg-white rounded-2xl p-3.5 border border-slate-200 hover:border-brand-400 shadow-sm flex items-center justify-between gap-3 cursor-pointer transition';
+                div.onclick = () => openUnitAtWord(item.unit, item.id);
+                div.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-extrabold bg-brand-50 text-brand-700 px-2 py-0.5 rounded-md border border-brand-200">Unit ${item.unit}</span>
+                            <span class="font-black text-slate-900 text-sm sm:text-base">${item.word}</span>
+                            <span class="text-xs text-slate-400 font-semibold">${item.pos}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1 truncate">${item.zh}</p>
+                    </div>
+                    <button onclick="event.stopPropagation(); speakWord('${item.word}', this)" title="發音"
+                        class="w-9 h-9 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center shrink-0 transition">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                `;
+                resultsList.appendChild(div);
+            });
+        }
+
+        function clearGlobalSearch() {
+            const input = document.getElementById('globalSearchInput');
+            input.value = '';
+            handleGlobalSearch('');
+        }
+
+        // =============================================================
+        // NAVIGATION BETWEEN HOME & UNIT STUDY VIEW
+        // =============================================================
+        function goHome() {
+            state.currentView = 'home';
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('studyView').classList.add('hidden');
+            document.getElementById('headerUnitSwitcher').classList.add('hidden');
+            document.getElementById('headerUnitSwitcher').classList.remove('flex');
+            renderUnitsGrid();
+            updateGlobalStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openUnit(unitNum, targetWordId = null) {
+            if (!VOCAB_DATA[unitNum]) return;
+            state.currentView = 'study';
+            state.currentUnit = unitNum;
+            state.deckFilter = 'all';
+            state.isFlipped = false;
+
+            document.getElementById('unitSelectDropdown').value = String(unitNum);
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('studyView').classList.remove('hidden');
+            document.getElementById('headerUnitSwitcher').classList.remove('hidden');
+            document.getElementById('headerUnitSwitcher').classList.add('flex');
+
+            rebuildDeck(targetWordId);
+            switchStudyTab('card');
+            renderListView();
+            initQuizForUnit(unitNum);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openUnitAtWord(unitNum, wordId) {
+            openUnit(unitNum, wordId);
+        }
+
+        function switchStudyTab(tab) {
+            state.studyTab = tab;
+            const tabs = ['card', 'list', 'quiz'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}Btn`);
+                const panel = document.getElementById(`${t === 'card' ? 'flashcard' : t}Tab`);
+                if (t === tab) {
+                    btn.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm flex items-center justify-center gap-1.5 transition';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
+                    panel.classList.add('hidden');
+                }
+            });
+
+            if (tab === 'list') renderListView();
+        }
+
+        // =============================================================
+        // FLASHCARD DECK LOGIC
+        // =============================================================
+        function updateUnitHeaderStats() {
+            const unitData = VOCAB_DATA[state.currentUnit];
+            const total = unitData.words.length;
+            const mastered = unitData.words.filter(w => state.mastered[`${state.currentUnit}-${w.id}`]).length;
+            const starred = unitData.words.filter(w => state.starred[`${state.currentUnit}-${w.id}`]).length;
+
+            document.getElementById('studyUnitTitle').textContent = unitData.title;
+            document.getElementById('studyUnitBadge').textContent = `${total} 核心單字`;
+            document.getElementById('studyUnitProgressText').textContent = `已熟記 ${mastered} / ${total} 字`;
+            document.getElementById('deckAllCount').textContent = total;
+            document.getElementById('deckStarCount').textContent = starred;
+        }
+
+        function rebuildDeck(targetWordId = null) {
+            const allWords = VOCAB_DATA[state.currentUnit].words;
+            if (state.deckFilter === 'starred') {
+                state.deckWords = allWords.filter(w => state.starred[`${state.currentUnit}-${w.id}`]);
+            } else {
+                state.deckWords = [...allWords];
+            }
+
+            if (targetWordId !== null) {
+                const foundIdx = state.deckWords.findIndex(w => w.id === targetWordId);
+                state.currentIndex = foundIdx >= 0 ? foundIdx : 0;
+            } else {
+                state.currentIndex = 0;
+            }
+
+            state.isFlipped = false;
+            updateUnitHeaderStats();
+            renderFlashcard();
+        }
+
+        function setDeckFilter(filter) {
+            state.deckFilter = filter;
+            const allBtn = document.getElementById('deckFilterAllBtn');
+            const starBtn = document.getElementById('deckFilterStarBtn');
+
+            if (filter === 'all') {
+                allBtn.className = 'px-2.5 py-1.5 rounded-lg font-bold bg-brand-50 text-brand-700 border border-brand-200 transition';
+                starBtn.className = 'px-2.5 py-1.5 rounded-lg font-bold text-slate-600 hover:bg-slate-100 border border-transparent transition flex items-center gap-1';
+            } else {
+                starBtn.className = 'px-2.5 py-1.5 rounded-lg font-bold bg-amber-50 text-amber-800 border border-amber-300 transition flex items-center gap-1';
+                allBtn.className = 'px-2.5 py-1.5 rounded-lg font-bold text-slate-600 hover:bg-slate-100 border border-transparent transition';
+            }
+            rebuildDeck();
+        }
+
+        function setMaskMode(mode) {
+            state.maskMode = mode;
+            state.isFlipped = false;
+            renderFlashcard();
+        }
+
+        function shuffleDeck() {
+            if (state.deckWords.length <= 1) return;
+            for (let i = state.deckWords.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [state.deckWords[i], state.deckWords[j]] = [state.deckWords[j], state.deckWords[i]];
+            }
+            state.currentIndex = 0;
+            state.isFlipped = false;
+            renderFlashcard();
+        }
+
+        function highlightTargetWord(sentence, targetWord) {
+            const root = targetWord.replace(/\(s\)$/, '');
+            const regex = new RegExp(`\\b(${root}[a-z]*)\\b`, 'gi');
+            return sentence.replace(regex, '<strong class="text-brand-600 underline decoration-brand-300 underline-offset-4 font-extrabold">$1</strong>');
+        }
+
+        function renderFlashcard() {
+            const emptyBox = document.getElementById('emptyStarredBox');
+            const stage = document.getElementById('flashcardStage');
+
+            if (state.deckWords.length === 0) {
+                emptyBox.classList.remove('hidden');
+                stage.classList.add('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            stage.classList.remove('hidden');
+
+            const w = state.deckWords[state.currentIndex];
+            const key = `${state.currentUnit}-${w.id}`;
+            const isStarred = !!state.starred[key];
+            const isMastered = !!state.mastered[key];
+
+            // Update card flip state
+            const cardInner = document.getElementById('flipCardInner');
+            if (state.isFlipped) {
+                cardInner.classList.add('is-flipped');
+            } else {
+                cardInner.classList.remove('is-flipped');
+            }
+
+            // Progress bar
+            document.getElementById('cardIndexDisplay').textContent = state.currentIndex + 1;
+            document.getElementById('cardTotalDisplay').textContent = state.deckWords.length;
+            const pct = ((state.currentIndex + 1) / state.deckWords.length) * 100;
+            document.getElementById('deckProgressBar').style.width = `${pct}%`;
+
+            // Front Badges
+            document.getElementById('cardWordIndexBadge').textContent = `#${w.id}`;
+            const yearsContainer = document.getElementById('cardExamYears');
+            yearsContainer.innerHTML = w.years.map(y =>
+                `<span class="text-[10px] font-extrabold bg-rose-50 text-rose-600 px-2 py-0.5 rounded-md border border-rose-200">${y}學測</span>`
+            ).join('');
+
+            // Mask Mode Handling on Front
+            const frontStd = document.getElementById('frontStandardContent');
+            const frontMaskEn = document.getElementById('frontMaskEnContent');
+            if (state.maskMode === 'hide-en') {
+                frontStd.classList.add('hidden');
+                frontMaskEn.classList.remove('hidden');
+                document.getElementById('cardPosMaskHint').textContent = w.pos;
+                document.getElementById('cardZhMaskHint').textContent = w.zh;
+            } else {
+                frontStd.classList.remove('hidden');
+                frontMaskEn.classList.add('hidden');
+                document.getElementById('cardPosFront').textContent = w.pos;
+                document.getElementById('cardWordFront').textContent = w.word;
+                document.getElementById('cardKkFront').textContent = w.kk;
+            }
+
+            // Back Side Content
+            document.getElementById('cardWordBack').textContent = w.word;
+            document.getElementById('cardPosBack').textContent = w.pos;
+            document.getElementById('cardZhBack').textContent = w.zh;
+            document.getElementById('cardExEn').innerHTML = highlightTargetWord(w.exEn, w.word);
+            document.getElementById('cardExZh').textContent = w.exZh;
+
+            // Star & Mastered Button Styles
+            const frontStarBtn = document.getElementById('cardStarBtn');
+            const backStarBtn = document.getElementById('backStarBtn');
+            if (isStarred) {
+                frontStarBtn.className = 'w-10 h-10 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-center text-lg text-amber-500 transition';
+                frontStarBtn.innerHTML = '<i class="fa-solid fa-star"></i>';
+                backStarBtn.className = 'flex-1 py-2 px-3 rounded-xl border border-amber-300 bg-amber-50 text-xs font-bold text-amber-800 flex items-center justify-center gap-1.5 transition';
+                backStarBtn.innerHTML = '<i class="fa-solid fa-star text-amber-500"></i> <span>已標記不熟</span>';
+            } else {
+                frontStarBtn.className = 'w-10 h-10 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 flex items-center justify-center text-lg text-slate-400 transition';
+                frontStarBtn.innerHTML = '<i class="fa-regular fa-star"></i>';
+                backStarBtn.className = 'flex-1 py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-xs font-bold text-slate-600 flex items-center justify-center gap-1.5 transition';
+                backStarBtn.innerHTML = '<i class="fa-regular fa-star text-amber-400"></i> <span>標記不熟</span>';
+            }
+
+            const frontMasterBtn = document.getElementById('cardMasterBtn');
+            const backMasterBtn = document.getElementById('backMasterBtn');
+            if (isMastered) {
+                frontMasterBtn.className = 'w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-center text-lg text-emerald-600 transition';
+                frontMasterBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                backMasterBtn.className = 'flex-1 py-2 px-3 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-bold text-emerald-800 flex items-center justify-center gap-1.5 transition';
+                backMasterBtn.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i> <span>已熟記</span>';
+            } else {
+                frontMasterBtn.className = 'w-10 h-10 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 flex items-center justify-center text-lg text-slate-400 transition';
+                frontMasterBtn.innerHTML = '<i class="fa-regular fa-circle-check"></i>';
+                backMasterBtn.className = 'flex-1 py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 text-xs font-bold text-slate-600 flex items-center justify-center gap-1.5 transition';
+                backMasterBtn.innerHTML = '<i class="fa-regular fa-circle-check text-emerald-500"></i> <span>標記已熟記</span>';
+            }
+        }
+
+        function flipCurrentCard() {
+            state.isFlipped = !state.isFlipped;
+            const cardInner = document.getElementById('flipCardInner');
+            if (state.isFlipped) {
+                cardInner.classList.add('is-flipped');
+            } else {
+                cardInner.classList.remove('is-flipped');
+            }
+        }
+
+        function nextCard() {
+            if (state.deckWords.length === 0) return;
+            state.currentIndex = (state.currentIndex + 1) % state.deckWords.length;
+            state.isFlipped = false;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            if (state.deckWords.length === 0) return;
+            state.currentIndex = (state.currentIndex - 1 + state.deckWords.length) % state.deckWords.length;
+            state.isFlipped = false;
+            renderFlashcard();
+        }
+
+        function toggleCurrentStar() {
+            const w = state.deckWords[state.currentIndex];
+            if (!w) return;
+            const key = `${state.currentUnit}-${w.id}`;
+            if (state.starred[key]) {
+                delete state.starred[key];
+            } else {
+                state.starred[key] = true;
+            }
+            saveProgress();
+            updateUnitHeaderStats();
+
+            if (state.deckFilter === 'starred' && !state.starred[key]) {
+                state.deckWords.splice(state.currentIndex, 1);
+                if (state.currentIndex >= state.deckWords.length) {
+                    state.currentIndex = Math.max(0, state.deckWords.length - 1);
+                }
+                state.isFlipped = false;
+            }
+            renderFlashcard();
+        }
+
+        function toggleCurrentMaster() {
+            const w = state.deckWords[state.currentIndex];
+            if (!w) return;
+            const key = `${state.currentUnit}-${w.id}`;
+            if (state.mastered[key]) {
+                delete state.mastered[key];
+            } else {
+                state.mastered[key] = true;
+            }
+            saveProgress();
+            updateUnitHeaderStats();
+            renderFlashcard();
+        }
+
+        // =============================================================
+        // QUICK-GLANCE LIST VIEW
+        // =============================================================
+        let allExamplesExpanded = false;
+
+        function renderListView() {
+            const container = document.getElementById('wordListContainer');
+            const words = VOCAB_DATA[state.currentUnit].words;
+            container.innerHTML = '';
+
+            words.forEach(w => {
+                const key = `${state.currentUnit}-${w.id}`;
+                const isStarred = !!state.starred[key];
+                const isMastered = !!state.mastered[key];
+
+                const row = document.createElement('div');
+                row.className = 'bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm transition';
+                row.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <button onclick="speakWord('${w.word}', this)" title="單字發音"
+                                class="w-9 h-9 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center shrink-0 transition">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-xs font-bold text-slate-400">${w.id}.</span>
+                                    <span class="font-black text-slate-900 text-base">${w.word}</span>
+                                    <span class="text-xs font-bold text-brand-600 bg-brand-50 px-1.5 py-0.5 rounded">${w.pos}</span>
+                                    <span class="text-xs text-slate-400 hidden sm:inline">${w.kk}</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">${w.zh}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="toggleListStar(${w.id})" title="標記不熟"
+                                class="w-8 h-8 rounded-lg border ${isStarred ? 'bg-amber-50 border-amber-300 text-amber-500' : 'bg-slate-50 border-slate-200 text-slate-400'} flex items-center justify-center text-xs transition">
+                                <i class="${isStarred ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+                            </button>
+                            <button onclick="toggleListMaster(${w.id})" title="標記已熟記"
+                                class="w-8 h-8 rounded-lg border ${isMastered ? 'bg-emerald-50 border-emerald-300 text-emerald-600' : 'bg-slate-50 border-slate-200 text-slate-400'} flex items-center justify-center text-xs transition">
+                                <i class="${isMastered ? 'fa-solid' : 'fa-regular'} fa-circle-check"></i>
+                            </button>
+                            <button onclick="toggleSingleListExample('ex-row-${w.id}')" title="展開例句"
+                                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="ex-row-${w.id}" class="list-ex-box ${allExamplesExpanded ? '' : 'hidden'} mt-3 pt-2.5 border-t border-slate-100 text-xs space-y-1">
+                        <p class="text-slate-800 font-medium">${highlightTargetWord(w.exEn, w.word)}</p>
+                        <p class="text-slate-500">${w.exZh}</p>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function toggleSingleListExample(elId) {
+            const el = document.getElementById(elId);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function toggleAllListExamples() {
+            allExamplesExpanded = !allExamplesExpanded;
+            document.getElementById('toggleAllExamplesBtn').textContent = allExamplesExpanded ? '收合全部例句' : '展開全部例句';
+            document.querySelectorAll('.list-ex-box').forEach(el => {
+                if (allExamplesExpanded) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
+        function toggleListStar(wordId) {
+            const key = `${state.currentUnit}-${wordId}`;
+            if (state.starred[key]) delete state.starred[key];
+            else state.starred[key] = true;
+            saveProgress();
+            updateUnitHeaderStats();
+            renderListView();
+        }
+
+        function toggleListMaster(wordId) {
+            const key = `${state.currentUnit}-${wordId}`;
+            if (state.mastered[key]) delete state.mastered[key];
+            else state.mastered[key] = true;
+            saveProgress();
+            updateUnitHeaderStats();
+            renderListView();
+        }
+
+        // =============================================================
+        // 10-QUESTION PRACTICE QUIZ LOGIC
+        // =============================================================
+        function initQuizForUnit(unitNum, customQuestions = null) {
+            const baseQuestions = customQuestions || VOCAB_DATA[unitNum].quiz;
+            state.quizList = baseQuestions.map(q => ({ ...q }));
+            state.quizIndex = 0;
+            state.quizScore = 0;
+            state.quizAnswered = false;
+            state.quizWrongItems = [];
+            state.isRetryWrongMode = !!customQuestions;
+
+            document.getElementById('quizQuestionBox').classList.remove('hidden');
+            document.getElementById('quizResultBox').classList.add('hidden');
+            document.getElementById('quizModeBadge').textContent = state.isRetryWrongMode
+                ? `錯題加強練習 (${state.quizList.length}題)`
+                : `隨堂小練習 (${state.quizList.length}題精選)`;
+
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const qObj = state.quizList[state.quizIndex];
+            state.quizAnswered = false;
+
+            document.getElementById('quizCurrentNum').textContent = state.quizIndex + 1;
+            document.getElementById('quizTotalNum').textContent = state.quizList.length;
+            document.getElementById('quizQuestionText').textContent = qObj.q;
+
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('quizNextBtn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quizOptionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const labels = ['(A)', '(B)', '(C)', '(D)'];
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `quiz-opt-${idx}`;
+                btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 font-bold text-sm sm:text-base text-slate-800 flex items-center gap-3 transition';
+                btn.onclick = () => selectQuizOption(idx);
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0">${labels[idx]}</span>
+                    <span>${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(selectedIdx) {
+            if (state.quizAnswered) return;
+            state.quizAnswered = true;
+
+            const qObj = state.quizList[state.quizIndex];
+            const isCorrect = selectedIdx === qObj.ans;
+
+            if (isCorrect) {
+                state.quizScore++;
+            } else {
+                state.quizWrongItems.push(qObj);
+            }
+
+            // Style all option buttons
+            qObj.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === qObj.ans) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm sm:text-base text-emerald-900 flex items-center justify-between gap-3';
+                    btn.innerHTML += '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-sm sm:text-base text-rose-900 flex items-center justify-between gap-3';
+                    btn.innerHTML += '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg"></i>';
+                } else {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/60 font-medium text-sm sm:text-base text-slate-400 flex items-center gap-3';
+                }
+            });
+
+            // Show Explanation
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            const feedbackTitle = document.getElementById('quizFeedbackTitle');
+            const feedbackDesc = document.getElementById('quizFeedbackDesc');
+
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackBox.className = 'rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 border border-emerald-200 bg-emerald-50/80';
+                feedbackTitle.className = 'font-black text-emerald-700 flex items-center gap-1.5';
+                feedbackTitle.innerHTML = '<i class="fa-solid fa-circle-check"></i> 答對了！太棒了！';
+            } else {
+                feedbackBox.className = 'rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 border border-rose-200 bg-rose-50/80';
+                feedbackTitle.className = 'font-black text-rose-700 flex items-center gap-1.5';
+                feedbackTitle.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> 答錯囉！正確答案是 (${['A','B','C','D'][qObj.ans]}) ${qObj.options[qObj.ans]}`;
+            }
+            feedbackDesc.textContent = qObj.exp;
+
+            const nextBtn = document.getElementById('quizNextBtn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = state.quizIndex + 1 >= state.quizList.length ? '查看測驗成績' : '下一題';
+        }
+
+        function nextQuizQuestion() {
+            if (state.quizIndex + 1 < state.quizList.length) {
+                state.quizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizSummary();
+            }
+        }
+
+        function showQuizSummary() {
+            document.getElementById('quizQuestionBox').classList.add('hidden');
+            document.getElementById('quizResultBox').classList.remove('hidden');
+
+            const total = state.quizList.length;
+            const scorePct = Math.round((state.quizScore / total) * 100);
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+            document.getElementById('resultUnitLabel').textContent = `UNIT ${state.currentUnit} 隨堂測驗完成`;
+            document.getElementById('quizFinalScore').textContent = scorePct;
+            document.getElementById('quizResultSummary').textContent = `答對 ${state.quizScore} / ${total} 題・完成時間 ${timeStr}（可截圖回報老師）`;
+
+            const wrongBox = document.getElementById('quizWrongReviewList');
+            const wrongItemsEl = document.getElementById('quizWrongItems');
+            const retryWrongBtn = document.getElementById('retryWrongBtn');
+
+            if (state.quizWrongItems.length > 0) {
+                wrongBox.classList.remove('hidden');
+                retryWrongBtn.classList.remove('hidden');
+                wrongItemsEl.innerHTML = state.quizWrongItems.map(item => `
+                    <div class="bg-white p-2.5 rounded-xl border border-rose-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="font-black text-slate-900">${item.word}</span>
+                            <span class="text-slate-500 ml-1.5">正解：${item.options[item.ans]}</span>
+                        </div>
+                        <button onclick="starWordByName('${item.word}', this)"
+                            class="text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg border border-amber-200 transition shrink-0">
+                            ⭐ 加入星號
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                wrongBox.classList.add('hidden');
+                retryWrongBtn.classList.add('hidden');
+            }
+        }
+
+        function starWordByName(targetWord, btnEl) {
+            const unitWords = VOCAB_DATA[state.currentUnit].words;
+            const found = unitWords.find(w => w.word.toLowerCase() === targetWord.toLowerCase());
+            if (found) {
+                state.starred[`${state.currentUnit}-${found.id}`] = true;
+                saveProgress();
+                updateUnitHeaderStats();
+                btnEl.textContent = '✅ 已加入星號';
+                btnEl.disabled = true;
+            }
+        }
+
+        function retryWrongQuiz() {
+            if (state.quizWrongItems.length === 0) return;
+            initQuizForUnit(state.currentUnit, [...state.quizWrongItems]);
+        }
+
+        function restartFullQuiz() {
+            initQuizForUnit(state.currentUnit);
+        }
+
+        // =============================================================
+        // INITIALIZATION & KEYBOARD SHORTCUTS
+        // =============================================================
+        window.onload = function () {
+            loadProgress();
+            checkInAppBrowser();
+            updateGlobalStats();
+            renderUnitsGrid();
+
+            // Preload voices for Web Speech API
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+            }
+
+            // Desktop keyboard shortcuts inside flashcard tab
+            document.addEventListener('keydown', (e) => {
+                if (state.currentView !== 'study' || state.studyTab !== 'card') return;
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipCurrentCard();
+                } else if (e.code === 'ArrowRight') {
+                    nextCard();
+                } else if (e.code === 'ArrowLeft') {
+                    prevCard();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
